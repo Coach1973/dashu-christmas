@@ -322,10 +322,11 @@ document.getElementById("makeForm").addEventListener("submit",function(e){
   document.getElementById("shareFb").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(myLinkUrl);
   document.getElementById("shareBox").style.display="block";
   document.getElementById("copied").textContent="你的賀卡做好了，傳給下一位朋友吧！";
-  fetch("https://event.bymyway.com/api/register",{method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({slug:"dashu-christmas",name:name,phone:"",email:"",company:"",
-      note:"聖誕賀卡轉傳，上一位："+sender+(fromName?"（再上一位："+fromName+"）":""),
-      source:location.href})}).catch(function(){});
+  fetch("https://event.bymyway.com/api/works/contact",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({site:"dashu-christmas",name:name,phone:"",
+      email:"dashu-christmas@event.bymyway.com",item:"聖誕賀卡轉傳",
+      message:"聖誕賀卡轉傳，上一位："+sender+(fromName?"（再上一位："+fromName+"）":"")+"（Email 為系統必填之賀卡識別，非填寫者信箱）",
+      website:""})}).catch(function(){});
 });
 document.getElementById("copyBtn").addEventListener("click",function(){
   if(!myLinkUrl)return;
